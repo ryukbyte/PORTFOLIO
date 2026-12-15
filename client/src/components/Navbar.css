@@ -1,0 +1,135 @@
+.navbar-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: max(0.85rem, env(safe-area-inset-top)) var(--gutter) 0.65rem;
+}
+
+.navbar__pill {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0.55rem 0.9rem 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: var(--r-pill);
+}
+
+.navbar__pill--scrolled {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24)),
+    rgba(236, 246, 222, 0.56);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 44px -18px rgba(34, 76, 38, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.navbar__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--leaf-600), var(--rose-500));
+  box-shadow: 0 0 12px rgba(63, 143, 59, 0.42);
+}
+
+.navbar__links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2px;
+  list-style: none;
+  isolation: isolate;
+}
+
+.navbar__links li {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ink);
+}
+
+.navbar__active-pill {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: 44px;
+  z-index: 0;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(244, 143, 180, 0.55);
+  box-shadow:
+    0 4px 12px rgba(34, 76, 38, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 899px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__pill {
+    padding: 0.45rem 0.65rem 0.45rem 1rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .navbar__brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  .navbar__actions .bio-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.6875rem;
+  }
+}

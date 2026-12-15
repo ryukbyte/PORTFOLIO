@@ -1,0 +1,54 @@
+.styleguide-page {
+  padding: 2.5rem 0 5rem;
+}
+
+.styleguide-section {
+  margin-bottom: 3rem;
+}
+
+.styleguide-section__head {
+  margin-bottom: 1.25rem;
+}
+
+.styleguide-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.styleguide-grid-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.styleguide-row-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.styleguide-flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.styleguide-panel-pad {
+  padding: 2rem;
+}
+
+.styleguide-pill-pad {
+  padding: 0.75rem 1.25rem;
+}
+
+.styleguide-quote {
+  font-size: 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.styleguide-copy {
+  margin-top: 0.75rem;
+  max-width: 60ch;
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+
+# Large source archive and media files kept locally
+/assets-source/all_ref1.zip
+/client/public/media/projects/archi villa.pdf
+/client/public/media/projects/Villa Arch/bayline.pdf
+/client/public/media/projects/bayline-habitat-villa/plans/archi villa.pdf
+/client/public/media/projects/bayline-habitat-villa/plans/bayline.pdf
+/client/public/media/projects/maya renders/maya projects copy/playbast.mov

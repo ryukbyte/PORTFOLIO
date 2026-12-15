@@ -1,0 +1,45 @@
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.page-shell,
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.section-container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-pill);
+  background: var(--leaf-800);
+  color: var(--ink-on-deep);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top var(--d-micro) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
