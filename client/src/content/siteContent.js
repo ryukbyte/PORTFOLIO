@@ -32,6 +32,6 @@ export const site = {
       display: '+65 8980 1981',
       href: 'tel:+6589801981',
     },
-    resumePath: '/Vidula_Saravanan_Resume.pdf',
+    resumePath: '/resume/Vidula_Saravanan_RESUME.pdf',
   },
 };
