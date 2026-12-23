@@ -70,7 +70,7 @@ export const FALLBACK_PROJECTS = [
         index: '01',
         title: 'INTERWEAVE',
         category: 'Branding & Social Communication',
-        year: '2025',
+        year: '2026',
         role: 'Brand Strategist & Visual Designer',
         shortDescription:
             'Brand strategy and social communication for a reintegration-focused initiative.',
@@ -98,22 +98,22 @@ export const FALLBACK_PROJECTS = [
         slug: 'frameflow',
         index: '02',
         title: 'FRAMEFLOW',
-        category: 'UI/UX & Product Systems',
-        year: '2025',
-        role: 'Product Designer & Frontend Developer',
+        category: 'Full-Stack Web Application Development',
+        year: '2026',
+        role: 'Product Designer & Frontend and Backend Developer',
         shortDescription:
             'A brief-to-production collaboration platform connecting creative teams, clients and approvals.',
         coverImage: `${MEDIA}/icon/ff_icon.png`,
         overview:
-            'FrameFlow streamlines creative production workflows from initial client brief through iterative reviews and final sign-off.',
+            'Frameflow is a creative collaboration platform built to bring the different stages of production into one organised space. It connects creative teams, administrators and clients through a structured workflow, making project progress, communication and approvals easier to manage.',
         detailedExplanation:
-            'Creative teams often lose context across scattered chat threads, slide decks, and versioned links. FrameFlow centralizes the production workflow into a structured space where teams can manage briefs, scripts, client feedback and approvals.',
+            'The idea emerged from my experience working on creative projects, where client feedback, revisions and approvals often became scattered across conversations and multiple file versions. Missed corrections led to repeated explanations, delays and unnecessary friction. I wanted to explore how a more structured digital workspace could make collaboration clearer and more manageable.',
         objectivesAndApproach:
-            'Build a role-based collaboration platform that gives administrators, creative teams and clients a shared view of project progress while keeping communication structured and approvals human-controlled.',
+            ' developed Frameflow around four stages: Brief, Script, Client Approval and Production. Each stage represents a part of the creative process, allowing projects to move through a defined workflow rather than relying on disconnected conversations. I also designed separate Admin, Team and Client roles, giving each participant access to the information and interactions relevant to them.',
         researchAndDevelopment:
-            'Developed the workflow around four stages: Brief, Script, Client Approval and Production. Implemented role-based access for Admin, Team and Client, with an AI assistant to help draft, improve, summarize and simplify project communications.',
+            'I translated the concept into a web application, working across interface design, frontend development and application structure. The platform includes project management, role-based access, team assignments and client approval interactions. I also integrated an AI assistant that helps users draft, refine, summarise and simplify project communications, while keeping the final review and sending process under human control.',
         designOutcomes:
-            'Developed a full-stack web application with project management, role-based authentication, team assignments, client approvals and AI-assisted communication.',
+            'Frameflow became a working demonstration of how structured workflows can bring greater clarity to creative collaboration. Building it pushed me beyond interface design and into thinking about system architecture, permissions, communication and technical constraints. It also helped me recognise that a functional prototype is only the beginning; understanding how people use and adopt a product in real working environments is an equally important part of product development.',
         gallery: frameflowImages,
         media: [
             {
@@ -132,35 +132,47 @@ export const FALLBACK_PROJECTS = [
             'JWT',
             'AI Integration',
         ],
-        externalLink: '',
+        externalLink: 'https://frameflow-brief-to-production.vercel.app',
     },
+
     {
         _id: '03',
         slug: 'blog',
         index: '03',
-        title: 'BLOG',
-        category: 'Websites & Digital Publishing',
+        title: 'BLOG PLATFORM',
+        category: 'Full-Stack Web Application Development',
         year: '2024',
         role: 'Creative Technologist & Developer',
+
         shortDescription:
-            'A personal web experience bringing together writing, identity and digital craft.',
+            'A personal digital space where ideas find their voice through writing, design and technology.',
+
         coverImage:
             `${MEDIA}/icon/pink.png`,
+
         overview:
-            'An editorial web space crafted to house long-form reflections on visual communication, spatial computing, and creative technology.',
+            'More than a place to publish articles, this blog is a digital extension of my creative identity. It brings together personal reflections, design explorations and thoughts on the evolving relationship between creativity and technology.',
+
         detailedExplanation:
-            'Built as both an archive and a living playground, the platform pairs quiet typographic pacing with subtle interactive micro-states so reading feels unhurried and tactile.',
+            'The platform was conceived as a space for curiosity and expression — an evolving collection of ideas, observations and creative perspectives. I wanted to move beyond conventional blog layouts and create an experience that makes reading feel as considered as the content itself.',
+
         objectivesAndApproach:
-            'Balance expressive visual identity with high legibility, fast load performance, and modular article templates capable of supporting embedded visual experiments.',
+            'The goal was to create a publishing experience that balances personality with usability. I explored how typography, visual hierarchy, colour and layout could establish a distinctive editorial identity while keeping navigation intuitive and content easy to discover.',
+
         researchAndDevelopment:
-            'Explored editorial grid proportions, variable reading measures, and lightweight glassmorphic metadata cards that adapt cleanly across desktop and mobile viewports.',
+            'I translated the visual direction into a responsive web experience, working with React, CSS and database technologies. The development process involved structuring content, building reusable layouts and exploring interactive details that make the reading experience feel more engaging.',
+
         designOutcomes:
-            'Launched a bespoke publishing experience with custom reading progress indicators, tagged essay collections, and responsive typography.',
+            'The result is a personalised publishing platform that combines editorial design with web development. It serves as both a space to document ideas and a growing archive of creative exploration, demonstrating how technology can become a medium for personal expression.',
+
         gallery: [
-            'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1000&q=80',
+            `${MEDIA}/blog/Blog_1.png`,
+            `${MEDIA}/blog/Blog_2.png`,
         ],
-        tools: ['React', 'CSS Architecture', 'Typography', 'MongoDB'],
-        externalLink: '',
+
+        tools: ['React', 'CSS', 'MongoDB', 'JavaScript'],
+
+        externalLink: 'https://my-y2k-blog-topaz.vercel.app',
     },
     {
         _id: '04',

@@ -6,7 +6,6 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { fetchProjectBySlug } from '../data/projectsData';
 import './ProjectDetailPage.css';
 
-// Combine videos and gallery images without losing either.
 function getMedia(project) {
     const media = Array.isArray(project.media)
         ? project.media
@@ -62,9 +61,7 @@ function ProjectDetailPage() {
                     setProject(null);
                 }
             } finally {
-                if (active) {
-                    setLoading(false);
-                }
+                if (active) setLoading(false);
             }
         }
 
@@ -99,36 +96,95 @@ function ProjectDetailPage() {
         );
     }
 
-    const mediaItems = getMedia(project);
+    const allMedia = getMedia(project);
 
-    const narrativeSections = [
+    // Keep images and videos separate so the image sequence
+    // can be arranged independently from the walkthrough video.
+    const images = allMedia.filter(
+        (item) => getMediaType(item) === 'image'
+    );
+
+    const videos = allMedia.filter(
+        (item) => getMediaType(item) === 'video'
+    );
+
+    const sections = [
         {
             title: 'Overview',
             content: project.overview,
         },
         {
-            title: 'Concept & Development',
+            title: 'The Idea',
             content: project.detailedExplanation,
         },
         {
-            title: 'Objectives & Approach',
+            title: 'Concept & Development',
             content: project.objectivesAndApproach,
         },
         {
-            title: 'Research & Development',
+            title: 'Design & Implementation',
             content: project.researchAndDevelopment,
         },
         {
-            title: 'Design Outcomes',
+            title: 'Outcome & Reflection',
             content: project.designOutcomes,
         },
     ].filter((section) => section.content);
+
+    const renderNarrative = (items, startIndex) => (
+        <section className="project-narrative">
+            {items.map((section, index) => (
+                <article
+                    className="project-narrative-section"
+                    key={section.title}
+                >
+                    <span className="project-section-number">
+                        {String(startIndex + index + 1).padStart(2, '0')}
+                    </span>
+
+                    <div>
+                        <h2>{section.title}</h2>
+                        <p>{section.content}</p>
+                    </div>
+                </article>
+            ))}
+        </section>
+    );
+
+    const renderImageGroup = (items, startIndex) => {
+        if (!items.length) return null;
+
+        return (
+            <section className="project-gallery">
+                <div className="project-media-grid">
+                    {items.map((item, index) => (
+                        <figure
+                            className="project-media"
+                            key={`${item.src}-${startIndex + index}`}
+                        >
+                            <img
+                                src={item.src}
+                                alt={
+                                    item.title ||
+                                    `${project.title} visual ${startIndex + index + 1}`
+                                }
+                                loading="lazy"
+                            />
+
+                            {item.title && (
+                                <figcaption>{item.title}</figcaption>
+                            )}
+                        </figure>
+                    ))}
+                </div>
+            </section>
+        );
+    };
 
     return (
         <main className="project-detail-page">
             <div className="project-detail-container">
 
-                {/* Back navigation */}
                 <Link
                     to="/"
                     state={{ scrollTo: 'selected-works' }}
@@ -138,7 +194,7 @@ function ProjectDetailPage() {
                     BACK TO SHOWCASE
                 </Link>
 
-                {/* Project heading */}
+                {/* PROJECT INTRODUCTION */}
                 <header className="project-detail-header">
 
                     <div className="project-detail-meta">
@@ -178,111 +234,109 @@ function ProjectDetailPage() {
                             </div>
                         )}
 
-                    {project.externalLink && (
+                    {(project.externalLink || project.slug === 'frameflow') && (
                         <a
-                            href={project.externalLink}
+                            href={
+                                project.slug === 'frameflow'
+                                    ? 'https://frameflow-brief-to-production.vercel.app'
+                                    : project.externalLink
+                            }
                             target="_blank"
                             rel="noopener noreferrer"
                             className="project-external-link"
                         >
-                            VIEW EXTERNAL PROJECT
+                            VISIT LIVE PROJECT
                             <ExternalLink size={14} />
                         </a>
                     )}
                 </header>
 
-                {/* Cover image */}
-                {project.coverImage && (
-                    <div className="project-cover">
-                        <img
-                            src={project.coverImage}
-                            alt={`${project.title} project cover`}
-                        />
-                    </div>
-                )}
+                {/* FIRST TWO IMAGES */}
+                {renderImageGroup(images.slice(0, 2), 0)}
 
-                {/* Project narrative */}
-                {narrativeSections.length > 0 && (
-                    <section className="project-narrative">
-                        {narrativeSections.map((section, index) => (
-                            <article
-                                className="project-narrative-section"
-                                key={section.title}
-                            >
-                                <span className="project-section-number">
-                                    {String(index + 1).padStart(2, '0')}
-                                </span>
+                {/* FIRST TWO TEXT SECTIONS */}
+                {renderNarrative(sections.slice(0, 2), 0)}
 
-                                <div>
-                                    <h2>{section.title}</h2>
-                                    <p>{section.content}</p>
-                                </div>
-                            </article>
-                        ))}
-                    </section>
-                )}
+                {/* SECOND TWO IMAGES */}
+                {renderImageGroup(images.slice(2, 4), 2)}
 
-                {/* Media gallery */}
-                {mediaItems.length > 0 && (
+                {/* NEXT TWO TEXT SECTIONS */}
+                {renderNarrative(sections.slice(2, 4), 2)}
+
+                {/* REMAINING IMAGES */}
+                {images.length > 4 && (
                     <section className="project-gallery">
-
                         <div className="project-gallery-heading">
                             <span className="project-eyebrow">
                                 SELECTED VISUALS
                             </span>
-
-                            <h2>
-                                The <span>Process.</span>
-                            </h2>
+                            <h2>The Process.</h2>
                         </div>
 
                         <div className="project-media-grid">
-                            {mediaItems.map((item, index) => {
-                                const type = getMediaType(item);
+                            {images.slice(4).map((item, index) => (
+                                <figure
+                                    className="project-media"
+                                    key={`${item.src}-${index + 4}`}
+                                >
+                                    <img
+                                        src={item.src}
+                                        alt={
+                                            item.title ||
+                                            `${project.title} visual ${index + 5}`
+                                        }
+                                        loading="lazy"
+                                    />
 
-                                return (
-                                    <figure
-                                        className={`project-media ${type === 'video'
-                                                ? 'project-media--video'
-                                                : ''
-                                            }`}
-                                        key={`${item.src}-${index}`}
-                                    >
-                                        {type === 'video' ? (
-                                            <video
-                                                src={item.src}
-                                                controls
-                                                playsInline
-                                                preload="metadata"
-                                                aria-label={
-                                                    item.title ||
-                                                    `${project.title} video`
-                                                }
-                                            />
-                                        ) : (
-                                            <img
-                                                src={item.src}
-                                                alt={
-                                                    item.title ||
-                                                    `${project.title} visual ${index + 1}`
-                                                }
-                                                loading="lazy"
-                                            />
-                                        )}
-
-                                        {item.title && (
-                                            <figcaption>
-                                                {item.title}
-                                            </figcaption>
-                                        )}
-                                    </figure>
-                                );
-                            })}
+                                    {item.title && (
+                                        <figcaption>{item.title}</figcaption>
+                                    )}
+                                </figure>
+                            ))}
                         </div>
                     </section>
                 )}
 
-                {/* Bottom navigation */}
+                {/* FINAL TEXT SECTION */}
+                {renderNarrative(sections.slice(4), 4)}
+
+                {/* PROJECT WALKTHROUGH VIDEOS */}
+                {videos.length > 0 && (
+                    <section className="project-gallery">
+                        <div className="project-gallery-heading">
+                            <span className="project-eyebrow">
+                                PROJECT WALKTHROUGH
+                            </span>
+                            <h2>See it in motion.</h2>
+                        </div>
+
+                        <div className="project-media-grid">
+                            {videos.map((item, index) => (
+                                <figure
+                                    className="project-media project-media--video"
+                                    key={`${item.src}-${index}`}
+                                >
+                                    <video
+                                        src={item.src}
+                                        controls
+                                        playsInline
+                                        preload="metadata"
+                                        aria-label={
+                                            item.title ||
+                                            `${project.title} walkthrough`
+                                        }
+                                    />
+
+                                    {item.title && (
+                                        <figcaption>{item.title}</figcaption>
+                                    )}
+                                </figure>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {/* BOTTOM NAVIGATION */}
                 <div className="project-detail-bottom">
                     <Link
                         to="/"
