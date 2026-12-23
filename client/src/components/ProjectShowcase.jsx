@@ -95,7 +95,7 @@ export default function ProjectShowcase({ projects = [] }) {
             </div>
 
             <div className="showcase-list">
-                {projects.map((project) => (
+                {projects.filter((project) => !project.hidden).map((project) => (
                     <ShowcaseItem key={project.slug} project={project} />
                 ))}
             </div>

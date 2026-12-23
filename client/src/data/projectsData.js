@@ -67,6 +67,7 @@ export const FALLBACK_PROJECTS = [
     {
         _id: '01',
         slug: 'interweave',
+        hidden: true,
         index: '01',
         title: 'INTERWEAVE',
         category: 'Branding & Social Communication',
