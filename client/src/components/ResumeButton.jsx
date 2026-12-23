@@ -18,7 +18,7 @@ export default function ResumeButton({
   return (
     <a
       href={resumePath}
-      download="Vidula_Saravanan_Resume.pdf"
+      download="Vidula_Saravanan_resume.pdf"
       aria-disabled={available ? undefined : 'true'}
       aria-label={available ? 'Download Resume PDF' : 'Resume coming soon'}
       title={available ? 'Download Resume PDF' : 'Resume coming soon'}
